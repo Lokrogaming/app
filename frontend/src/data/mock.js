@@ -29,7 +29,7 @@ export const mockData = {
       role: "Gaming Partner",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
       status: "online",
-      games: ["Valorant", "CS2", "Apex Legends"]
+      games: ["Forza Horizon 5", "Minecraft", "The Crew 2"]
     },
     {
       id: 2,
@@ -37,7 +37,7 @@ export const mockData = {
       role: "Development Partner",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
       status: "offline",
-      games: ["Minecraft", "Rust", "Fortnite"]
+      games: ["Minecraft", "Roblox", "Cities: Skylines"]
     },
     {
       id: 3,
@@ -45,7 +45,7 @@ export const mockData = {
       role: "Content Partner",
       avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop&crop=face",
       status: "online",
-      games: ["League of Legends", "Valorant", "Among Us"]
+      games: ["Fortnite", "Roblox", "Minecraft"]
     },
     {
       id: 4,
@@ -53,7 +53,7 @@ export const mockData = {
       role: "Creative Partner",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
       status: "away",
-      games: ["Rocket League", "FIFA", "Fall Guys"]
+      games: ["Cities: Skylines", "Forza Horizon 5", "The Crew 2"]
     }
   ],
 
