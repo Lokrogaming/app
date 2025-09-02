@@ -13,8 +13,9 @@ import {
   CheckCircle,
   AlertCircle
 } from 'lucide-react';
-import { mockData } from '../data/mock';
+import { useProfile, useContact } from '../hooks/useApi';
 import { useToast } from '../hooks/use-toast';
+import LoadingSpinner from './LoadingSpinner';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -23,10 +24,15 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { data: profile } = useProfile();
+  const { submitContact, submitLoading, submitError, submitSuccess, resetContact } = useContact();
   const { toast } = useToast();
 
   const handleInputChange = (e) => {
+    if (submitSuccess) {
+      resetContact();
+    }
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -35,10 +41,10 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission (replace with actual submission logic)
-    setTimeout(() => {
+    
+    try {
+      await submitContact(formData);
+      
       toast({
         title: "Message Sent!",
         description: "Thanks for reaching out! I'll get back to you soon.",
@@ -51,15 +57,21 @@ const Contact = () => {
         subject: '',
         message: ''
       });
-      setIsSubmitting(false);
-    }, 2000);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: submitError || "Failed to send message. Please try again.",
+        variant: "destructive",
+        duration: 5000,
+      });
+    }
   };
 
   const socialPlatforms = [
     {
       name: 'TikTok',
-      username: mockData.profile.social.tiktok.username,
-      url: mockData.profile.social.tiktok.url,
+      username: profile?.social?.tiktok?.username || '@lokrogaming',
+      url: profile?.social?.tiktok?.url || '#',
       icon: Video,
       color: 'text-pink-400',
       bgColor: 'bg-pink-500/20',
@@ -67,8 +79,8 @@ const Contact = () => {
     },
     {
       name: 'Discord',
-      username: mockData.profile.social.discord.invite,
-      url: mockData.profile.social.discord.url,
+      username: profile?.social?.discord?.invite || 'dcs.lol/lokrogaming',
+      url: profile?.social?.discord?.url || '#',
       icon: MessageCircle,
       color: 'text-blue-400',
       bgColor: 'bg-blue-500/20',
@@ -77,7 +89,7 @@ const Contact = () => {
     {
       name: 'WhatsApp',
       username: 'Direct Message',
-      url: mockData.profile.social.whatsapp.url,
+      url: profile?.social?.whatsapp?.url || '#',
       icon: MessageCircle,
       color: 'text-green-400',
       bgColor: 'bg-green-500/20',
@@ -170,12 +182,24 @@ const Contact = () => {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-4 bg-red-500/20 border border-red-500/50 rounded-lg">
+                    <p className="text-red-400 text-sm">{submitError}</p>
+                  </div>
+                )}
+
+                {submitSuccess && (
+                  <div className="p-4 bg-green-500/20 border border-green-500/50 rounded-lg">
+                    <p className="text-green-400 text-sm">Message sent successfully! I'll get back to you soon.</p>
+                  </div>
+                )}
+
                 <Button 
                   type="submit" 
-                  disabled={isSubmitting}
+                  disabled={submitLoading}
                   className="w-full bg-green-600 hover:bg-green-700 text-white py-3 transition-all transform hover:scale-105"
                 >
-                  {isSubmitting ? (
+                  {submitLoading ? (
                     <div className="flex items-center">
                       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
                       Sending...

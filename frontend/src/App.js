@@ -9,22 +9,28 @@ import Games from './components/Games';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { Toaster } from './components/ui/toaster';
-import { searchItems } from './data/mock';
+import { useSearch } from './hooks/useApi';
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  
+  const { searchResults, searchLoading, search, clearSearch } = useSearch();
 
-  const handleSearch = (query) => {
-    const results = searchItems(query);
-    setSearchResults(results);
-    setShowSearchResults(query.trim().length > 0);
+  const handleSearch = async (query) => {
+    if (query.trim().length > 0) {
+      setShowSearchResults(true);
+      await search(query);
+    } else {
+      setShowSearchResults(false);
+      clearSearch();
+    }
   };
 
   const closeSearchResults = () => {
     setShowSearchResults(false);
     setSearchQuery('');
+    clearSearch();
   };
 
   return (
@@ -39,6 +45,7 @@ function App() {
         <SearchResults 
           results={searchResults}
           query={searchQuery}
+          loading={searchLoading}
           onClose={closeSearchResults}
         />
       )}
