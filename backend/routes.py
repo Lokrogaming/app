@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, Query
 from typing import Optional, List
 import logging
-from .database import DatabaseManager
-from .models import (
+from database import DatabaseManager
+from models import (
     Profile, Project, Partner, Game, Contact, 
     ContactCreate, ContactResponse, SearchResponse, SearchResult,
     APIResponse
