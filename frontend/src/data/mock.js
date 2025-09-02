@@ -98,26 +98,16 @@ export const mockData = {
   games: [
     {
       id: 1,
-      name: "Valorant",
-      genre: "FPS",
+      name: "Forza Horizon 5",
+      genre: "Racing",
       platform: "PC",
       status: "currently playing",
-      hours: 450,
-      rank: "Diamond 2",
-      image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300&h=200&fit=crop"
+      hours: 350,
+      rank: null,
+      image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop"
     },
     {
       id: 2,
-      name: "League of Legends",
-      genre: "MOBA",
-      platform: "PC",
-      status: "regularly playing",
-      hours: 1200,
-      rank: "Platinum 1",
-      image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop"
-    },
-    {
-      id: 3,
       name: "Minecraft",
       genre: "Sandbox",
       platform: "PC",
@@ -127,34 +117,44 @@ export const mockData = {
       image: "https://images.unsplash.com/photo-1606710834625-b991b4088c94?w=300&h=200&fit=crop"
     },
     {
-      id: 4,
-      name: "CS2",
-      genre: "FPS",
-      platform: "PC",
-      status: "competitive",
-      hours: 600,
-      rank: "Global Elite",
-      image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?w=300&h=200&fit=crop"
-    },
-    {
-      id: 5,
-      name: "Apex Legends",
+      id: 3,
+      name: "Fortnite",
       genre: "Battle Royale",
       platform: "PC",
       status: "casual",
-      hours: 300,
-      rank: "Master",
+      hours: 120,
+      rank: null,
       image: "https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=300&h=200&fit=crop"
     },
     {
+      id: 4,
+      name: "Roblox",
+      genre: "Platform",
+      platform: "PC",
+      status: "regularly playing",
+      hours: 200,
+      rank: null,
+      image: "https://images.unsplash.com/photo-1612404822203-3ddeb1abe6cd?w=300&h=200&fit=crop"
+    },
+    {
+      id: 5,
+      name: "Cities: Skylines",
+      genre: "Simulation",
+      platform: "PC",
+      status: "building",
+      hours: 450,
+      rank: null,
+      image: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=300&h=200&fit=crop"
+    },
+    {
       id: 6,
-      name: "Rocket League",
-      genre: "Sports",
+      name: "The Crew 2",
+      genre: "Racing",
       platform: "PC",
       status: "casual",
-      hours: 250,
-      rank: "Champion 3",
-      image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=300&h=200&fit=crop"
+      hours: 180,
+      rank: null,
+      image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=300&h=200&fit=crop"
     }
   ],
 
