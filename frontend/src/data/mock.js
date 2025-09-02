@@ -162,10 +162,10 @@ export const mockData = {
   searchableItems: [
     // Games
     ...Array.from(new Set([
-      "Valorant", "League of Legends", "Minecraft", "CS2", "Apex Legends", 
-      "Rocket League", "Rust", "Fortnite", "Among Us", "FIFA", "Fall Guys"
+      "Forza Horizon 5", "Minecraft", "Fortnite", "Roblox", 
+      "Cities: Skylines", "The Crew 2"
     ])).map(game => ({
-      id: `game-${game.toLowerCase().replace(/\s+/g, '-')}`,
+      id: `game-${game.toLowerCase().replace(/\s+/g, '-').replace(/:/g, '')}`,
       name: game,
       type: "game",
       category: "Games"
