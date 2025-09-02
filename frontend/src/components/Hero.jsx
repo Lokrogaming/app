@@ -1,12 +1,32 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { ChevronDown, Github, MessageCircle, Video } from 'lucide-react';
-import { mockData } from '../data/mock';
+import { ChevronDown, Video, MessageCircle } from 'lucide-react';
+import { useProfile } from '../hooks/useApi';
+import LoadingSpinner from './LoadingSpinner';
+import ErrorMessage from './ErrorMessage';
 
 const Hero = () => {
+  const { data: profile, loading, error } = useProfile();
+
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  if (loading) {
+    return (
+      <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black">
+        <LoadingSpinner size="large" text="Loading profile..." />
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black">
+        <ErrorMessage message="Failed to load profile information" />
+      </section>
+    );
+  }
 
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
@@ -21,8 +41,8 @@ const Hero = () => {
         {/* Logo */}
         <div className="mb-8">
           <img 
-            src={mockData.profile.logo} 
-            alt="Lokrogamer Logo"
+            src={profile?.logo} 
+            alt={`${profile?.name} Logo`}
             className="w-24 h-24 mx-auto rounded-full border-4 border-green-500/50 shadow-lg"
             onError={(e) => {
               e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%2300ff88' rx='48'/%3E%3Ctext x='50%25' y='50%25' font-family='monospace' font-size='32' fill='black' text-anchor='middle' dy='0.35em'%3EL%3C/text%3E%3C/svg%3E";
@@ -34,18 +54,18 @@ const Hero = () => {
         <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
           <span className="block">Hey, I'm</span>
           <span className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
-            Lokrogamer
+            {profile?.name || 'Lokrogamer'}
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-xl md:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto">
-          {mockData.profile.title}
+          {profile?.title || 'Streamer & Developer'}
         </p>
 
         {/* Bio */}
         <p className="text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-          {mockData.profile.bio}
+          {profile?.bio || 'Building the future of gaming and development.'}
         </p>
 
         {/* CTA Buttons */}
@@ -68,7 +88,7 @@ const Hero = () => {
         {/* Social Links */}
         <div className="flex justify-center space-x-6 mb-16">
           <a 
-            href={mockData.profile.social.tiktok.url}
+            href={profile?.social?.tiktok?.url}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
@@ -77,7 +97,7 @@ const Hero = () => {
             <span>TikTok</span>
           </a>
           <a 
-            href={mockData.profile.social.discord.url}
+            href={profile?.social?.discord?.url}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
@@ -86,7 +106,7 @@ const Hero = () => {
             <span>Discord</span>
           </a>
           <a 
-            href={mockData.profile.social.whatsapp.url}
+            href={profile?.social?.whatsapp?.url}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
