@@ -4,8 +4,8 @@ from starlette.middleware.cors import CORSMiddleware
 import os
 import logging
 from pathlib import Path
-from .database import DatabaseManager
-from .routes import router
+from database import DatabaseManager
+from routes import router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
