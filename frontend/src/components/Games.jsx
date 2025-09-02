@@ -3,22 +3,22 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Gamepad2, Trophy, Clock, Users, Filter } from 'lucide-react';
-import { mockData } from '../data/mock';
+import { useGames } from '../hooks/useApi';
+import LoadingSpinner from './LoadingSpinner';
+import ErrorMessage from './ErrorMessage';
 
 const Games = () => {
   const [selectedGenre, setSelectedGenre] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
-
-  // Get unique genres and statuses
-  const genres = ['all', ...new Set(mockData.games.map(game => game.genre))];
-  const statuses = ['all', ...new Set(mockData.games.map(game => game.status))];
-
-  // Filter games based on selected filters
-  const filteredGames = mockData.games.filter(game => {
-    const genreMatch = selectedGenre === 'all' || game.genre === selectedGenre;
-    const statusMatch = selectedStatus === 'all' || game.status === selectedStatus;
-    return genreMatch && statusMatch;
+  
+  const { data: games, loading, error } = useGames({ 
+    genre: selectedGenre, 
+    status: selectedStatus 
   });
+
+  // Get unique genres and statuses from games data
+  const genres = ['all', ...new Set(games?.map(game => game.genre) || [])];
+  const statuses = ['all', ...new Set(games?.map(game => game.status) || [])];
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -32,6 +32,8 @@ const Games = () => {
         return 'bg-blue-500/20 text-blue-400 border-blue-500/50';
       case 'casual':
         return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/50';
+      case 'building':
+        return 'bg-orange-500/20 text-orange-400 border-orange-500/50';
       default:
         return 'bg-gray-500/20 text-gray-400 border-gray-500/50';
     }
@@ -39,20 +41,56 @@ const Games = () => {
 
   const getGenreColor = (genre) => {
     switch (genre) {
-      case 'FPS':
+      case 'Racing':
         return 'bg-red-500/20 text-red-400';
-      case 'MOBA':
-        return 'bg-blue-500/20 text-blue-400';
       case 'Sandbox':
         return 'bg-green-500/20 text-green-400';
       case 'Battle Royale':
         return 'bg-purple-500/20 text-purple-400';
-      case 'Sports':
+      case 'Platform':
+        return 'bg-blue-500/20 text-blue-400';
+      case 'Simulation':
         return 'bg-orange-500/20 text-orange-400';
       default:
         return 'bg-gray-500/20 text-gray-400';
     }
   };
+
+  if (loading) {
+    return (
+      <section id="games" className="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="flex items-center justify-center mb-4">
+              <Gamepad2 className="w-8 h-8 text-purple-400 mr-3" />
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                My <span className="text-purple-400">Games</span>
+              </h2>
+            </div>
+          </div>
+          <LoadingSpinner size="large" text="Loading games..." />
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id="games" className="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="flex items-center justify-center mb-4">
+              <Gamepad2 className="w-8 h-8 text-purple-400 mr-3" />
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                My <span className="text-purple-400">Games</span>
+              </h2>
+            </div>
+          </div>
+          <ErrorMessage message="Failed to load games" />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="games" className="py-20 bg-gradient-to-b from-black to-gray-900">
@@ -122,7 +160,7 @@ const Games = () => {
 
         {/* Games Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredGames.map((game) => (
+          {games?.map((game) => (
             <Card key={game.id} className="bg-gray-800/50 border-gray-700 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 group overflow-hidden">
               <CardHeader className="pb-4">
                 {/* Game Image */}
@@ -209,7 +247,7 @@ const Games = () => {
         </div>
 
         {/* No Results Message */}
-        {filteredGames.length === 0 && (
+        {games?.length === 0 && (
           <div className="text-center py-12">
             <Gamepad2 className="w-16 h-16 text-gray-600 mx-auto mb-4" />
             <h3 className="text-xl font-medium text-gray-400 mb-2">No games found</h3>
@@ -222,25 +260,25 @@ const Games = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700 text-center">
               <div className="text-2xl font-bold text-purple-400 mb-2">
-                {mockData.games.length}
+                {games?.length || 0}
               </div>
               <div className="text-gray-400 text-sm">Games Played</div>
             </div>
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700 text-center">
               <div className="text-2xl font-bold text-blue-400 mb-2">
-                {mockData.games.reduce((total, game) => total + game.hours, 0)}h
+                {games?.reduce((total, game) => total + (game.hours || 0), 0) || 0}h
               </div>
               <div className="text-gray-400 text-sm">Total Hours</div>
             </div>
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700 text-center">
               <div className="text-2xl font-bold text-green-400 mb-2">
-                {mockData.games.filter(game => game.rank).length}
+                {games?.filter(game => game.rank)?.length || 0}
               </div>
               <div className="text-gray-400 text-sm">Ranked Games</div>
             </div>
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700 text-center">
               <div className="text-2xl font-bold text-yellow-400 mb-2">
-                {mockData.games.filter(game => game.status === 'currently playing').length}
+                {games?.filter(game => game.status === 'currently playing')?.length || 0}
               </div>
               <div className="text-gray-400 text-sm">Currently Playing</div>
             </div>

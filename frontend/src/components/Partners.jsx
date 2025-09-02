@@ -2,9 +2,13 @@ import React from 'react';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { Users, Gamepad2 } from 'lucide-react';
-import { mockData } from '../data/mock';
+import { usePartners } from '../hooks/useApi';
+import LoadingSpinner from './LoadingSpinner';
+import ErrorMessage from './ErrorMessage';
 
 const Partners = () => {
+  const { data: partners, loading, error } = usePartners();
+
   const getStatusColor = (status) => {
     switch (status) {
       case 'online':
@@ -31,6 +35,42 @@ const Partners = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <section id="partners" className="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="flex items-center justify-center mb-4">
+              <Users className="w-8 h-8 text-blue-400 mr-3" />
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                My <span className="text-blue-400">Partners</span>
+              </h2>
+            </div>
+          </div>
+          <LoadingSpinner size="large" text="Loading partners..." />
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id="partners" className="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="flex items-center justify-center mb-4">
+              <Users className="w-8 h-8 text-blue-400 mr-3" />
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                My <span className="text-blue-400">Partners</span>
+              </h2>
+            </div>
+          </div>
+          <ErrorMessage message="Failed to load partners" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="partners" className="py-20 bg-gradient-to-b from-gray-900 to-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +89,7 @@ const Partners = () => {
 
         {/* Partners Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {mockData.partners.map((partner) => (
+          {partners?.map((partner) => (
             <Card key={partner.id} className="bg-gray-800/50 border-gray-700 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 group relative overflow-hidden">
               {/* Status Indicator */}
               <div className="absolute top-4 right-4 z-10">
@@ -85,7 +125,7 @@ const Partners = () => {
                     <span className="text-sm text-gray-400">Favorite Games</span>
                   </div>
                   <div className="flex flex-wrap gap-1 justify-center">
-                    {partner.games.slice(0, 3).map((game, index) => (
+                    {partner.games?.slice(0, 3).map((game, index) => (
                       <Badge 
                         key={index}
                         variant="secondary" 
@@ -131,7 +171,7 @@ const Partners = () => {
         <div className="mt-16 text-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700">
-              <div className="text-3xl font-bold text-blue-400 mb-2">4</div>
+              <div className="text-3xl font-bold text-blue-400 mb-2">{partners?.length || 0}</div>
               <div className="text-gray-400">Core Partners</div>
             </div>
             <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700">

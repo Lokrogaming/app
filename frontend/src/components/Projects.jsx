@@ -3,9 +3,13 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { ExternalLink, Github, Rocket, Globe, Code } from 'lucide-react';
-import { mockData } from '../data/mock';
+import { useProjects } from '../hooks/useApi';
+import LoadingSpinner from './LoadingSpinner';
+import ErrorMessage from './ErrorMessage';
 
 const Projects = () => {
+  const { data: projects, loading, error } = useProjects();
+
   const getProjectIcon = (type) => {
     switch (type) {
       case 'startup':
@@ -28,6 +32,36 @@ const Projects = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <section id="projects" className="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              My <span className="text-green-400">Projects</span>
+            </h2>
+          </div>
+          <LoadingSpinner size="large" text="Loading projects..." />
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id="projects" className="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              My <span className="text-green-400">Projects</span>
+            </h2>
+          </div>
+          <ErrorMessage message="Failed to load projects" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="projects" className="py-20 bg-gradient-to-b from-black to-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +77,7 @@ const Projects = () => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mockData.projects.map((project) => (
+          {projects?.map((project) => (
             <Card key={project.id} className="bg-gray-800/50 border-gray-700 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 group">
               <CardHeader className="pb-4">
                 <div className="flex items-center justify-between mb-4">
@@ -92,7 +126,7 @@ const Projects = () => {
                 <div className="mb-6">
                   <h4 className="text-sm font-medium text-gray-300 mb-2">Tech Stack</h4>
                   <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, index) => (
+                    {project.tech?.map((tech, index) => (
                       <Badge 
                         key={index}
                         variant="secondary" 
@@ -109,6 +143,7 @@ const Projects = () => {
                   <Button 
                     size="sm" 
                     className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                    onClick={() => window.open(project.url, '_blank')}
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     View Live
